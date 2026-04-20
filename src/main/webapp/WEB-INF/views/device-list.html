@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="card">
+  <div class="card-header" style="text-align: center">
+    Header
+  </div>
+  <div class="card-body" th:if="${devices.size() > 0}">
+    <div style="display: flex; justify-content: space-between">
+      <form >
+        <div class="form-group" style="display: flex; gap: 10px; flex-direction: row">
+          <input type="text" class="form-control" >
+          <button type="button" style="background-color: transparent; color: black" class="btn btn-primary">Search</button>
+        </div>
+      </form>
+      <button><a th:href="@{/device/add}">Add</a></button>
+    </div>
+    <div th:if="${success}">
+      Them thanh cong
+    </div>
+    <table class="table">
+      <thead>
+      <tr>
+        <th>STT</th>
+        <th>DeviceName</th>
+        <th>Brand</th>
+        <th>Price</th>
+        <th>DeviceImage</th>
+        <th colspan="2">Action</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="d : ${devices}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.deviceName}"></td>
+        <td th:text="${d.brand}"></td>
+        <td th:text="${d.price}"></td>
+        <td><img src="" alt="asd"></td>
+        <td>
+          <a th:href="@{/device/update/{id}(id = ${d.id})}">Sửa</a>
+        </td>
+        <td>
+          <p th:href="@{/device/delete/{id}(id = ${d.id})}">Xóa</p>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-body" th:if="${devices.isEmpty()}">
+    <p style="text-align: center">Danh sách thiết bị rỗng</p>
+  </div>
+  <div class="card-footer text-muted" style="text-align: center">
+    Footer
+  </div>
+</div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
